@@ -87,11 +87,10 @@ While `npx expo start` is running in the terminal:
 MinLift includes end-to-end integration test runners that execute directly against local Supabase PostgreSQL:
 
 ```bash
-# Run specific phase test suite
-npm run test:phase3   # Core in-gym active workout logging (29 assertions)
-npm run test:phase4   # History feed & interactive detail editing (37 assertions)
-npm run test:phase5   # Exercises catalog, notes & template linking (43 assertions)
-npm run test:phase6   # Profile tab, volume stats & offline mutation queue (45 assertions)
+npm run test:workout        # Workout setup, set logging and saving
+npm run test:history        # History and workout edits
+npm run test:exercises      # Exercise catalog, notes and templates
+npm run test:profile-sync   # Profile, volume stats and offline sync
 
 # Run full project type check
 npm run check         # npx tsc --noEmit (strict typecheck)
@@ -121,7 +120,7 @@ MinLift/
 │   ├── lib/                    # Supabase client and offline mutation queue (offline-queue.ts)
 │   ├── stores/                 # Zustand stores (auth, active-workout, workout, exercise, sync)
 │   └── types/                  # TypeScript database definitions (database.ts)
-├── scripts/                    # Headless integration test suites (test-phase3, 4, 5, 6)
+├── scripts/                    # Integration tests for workouts, history, exercises and sync
 ├── supabase/
 │   ├── migrations/             # SQL schema migrations (profiles, workouts, sets, exercises, etc.)
 │   └── seed.sql                # Default seed data (Push, Pull, Legs)

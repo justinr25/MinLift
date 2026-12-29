@@ -22,14 +22,14 @@ function assert(condition: boolean, name: string, errorMsg?: string, details?: a
   }
 }
 
-async function runPhase5Audit() {
+async function runExercisesTests() {
   console.log("\n=======================================================");
-  console.log("   📋 MINLIFT PHASE 5 COMPREHENSIVE AUTOMATED AUDIT");
+  console.log("Exercise catalog integration tests");
   console.log("=======================================================\n");
 
-  const testEmail = `phase5_tester_${Date.now()}@minlift.test`;
+  const testEmail = `exercises-${Date.now()}@minlift.test`;
   const testPassword = "Password123!";
-  const testName = "Phase 5 Lifter";
+  const testName = "Exercise catalog tester";
 
   // -----------------------------------------------------------------
   // 1. AUTH & PROFILE SETUP
@@ -391,7 +391,7 @@ async function runPhase5Audit() {
   const failed = results.filter((r) => !r.passed).length;
 
   console.log("\n=======================================================");
-  console.log(`   🏁 AUDIT FINISHED: ${passed} PASSED / ${failed} FAILED (Total: ${results.length})`);
+  console.log(`${passed} PASSED / ${failed} FAILED (Total: ${results.length})`);
   console.log("=======================================================\n");
 
   if (failed > 0) {
@@ -399,7 +399,7 @@ async function runPhase5Audit() {
   }
 }
 
-runPhase5Audit().catch((err) => {
-  console.error("Audit script failed with unhandled error:", err);
+runExercisesTests().catch((err) => {
+  console.error("Unhandled test runner exception:", err);
   process.exit(1);
 });

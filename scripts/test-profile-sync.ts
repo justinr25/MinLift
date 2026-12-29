@@ -32,14 +32,14 @@ function assert(condition: boolean, name: string, errorMsg?: string, details?: a
   }
 }
 
-async function runPhase6Audit() {
+async function runProfileSyncTests() {
   console.log("\n=======================================================");
-  console.log("   📋 MINLIFT PHASE 6 COMPREHENSIVE AUTOMATED AUDIT");
+  console.log("Profile and offline sync integration tests");
   console.log("=======================================================\n");
 
-  const testEmail = `phase6_tester_${Date.now()}@minlift.test`;
+  const testEmail = `profile-sync-${Date.now()}@minlift.test`;
   const testPassword = "Password123!";
-  const testName = "Phase 6 Lifter";
+  const testName = "Profile and offline sync tester";
 
   // -----------------------------------------------------------------
   // 1. AUTH & PROFILE INITIALIZATION
@@ -448,7 +448,7 @@ async function runPhase6Audit() {
   const failed = results.filter((r) => !r.passed).length;
 
   console.log("\n=======================================================");
-  console.log(`   🏁 AUDIT FINISHED: ${passed} PASSED / ${failed} FAILED (Total: ${results.length})`);
+  console.log(`${passed} PASSED / ${failed} FAILED (Total: ${results.length})`);
   console.log("=======================================================\n");
 
   if (failed > 0) {
@@ -456,7 +456,7 @@ async function runPhase6Audit() {
   }
 }
 
-runPhase6Audit().catch((err) => {
-  console.error("Audit script failed with unhandled error:", err);
+runProfileSyncTests().catch((err) => {
+  console.error("Unhandled test runner exception:", err);
   process.exit(1);
 });

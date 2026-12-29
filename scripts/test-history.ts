@@ -21,14 +21,14 @@ function assert(condition: boolean, name: string, errorMsg?: string, details?: a
   }
 }
 
-async function runPhase4Audit() {
+async function runHistoryTests() {
   console.log("\n=======================================================");
-  console.log("   📋 MINLIFT PHASE 4 COMPREHENSIVE AUTOMATED AUDIT");
+  console.log("Workout history integration tests");
   console.log("=======================================================\n");
 
-  const testEmail = `phase4_tester_${Date.now()}@minlift.test`;
+  const testEmail = `history-${Date.now()}@minlift.test`;
   const testPassword = "Password123!";
-  const testName = "Phase 4 Lifter";
+  const testName = "Workout history tester";
 
   // -----------------------------------------------------------------
   // 1. AUTH & PROFILE INITIALIZATION
@@ -349,9 +349,9 @@ async function runPhase4Audit() {
   console.log("\n=======================================================");
   const passedCount = results.filter((r) => r.passed).length;
   const totalCount = results.length;
-  console.log(`   🏁 AUDIT RESULT: ${passedCount}/${totalCount} TESTS PASSED`);
+  console.log(`${passedCount}/${totalCount} tests passed`);
   if (passedCount === totalCount) {
-    console.log("   🎉 ALL PHASE 4 REPAIRS & PERSISTENCE VERIFIED!");
+    console.log("Workout history tests passed.");
   } else {
     console.log("   ⚠️ SOME TESTS FAILED. CHECK LOG ABOVE.");
   }
@@ -360,7 +360,7 @@ async function runPhase4Audit() {
   process.exit(passedCount === totalCount ? 0 : 1);
 }
 
-runPhase4Audit().catch((err) => {
+runHistoryTests().catch((err) => {
   console.error("Unhandled test runner exception:", err);
   process.exit(1);
 });

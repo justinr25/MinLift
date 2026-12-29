@@ -8,10 +8,10 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "check": "tsc --noEmit",
-    "test:phase3": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-phase3.ts",
-    "test:phase4": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-phase4.ts",
-    "test:phase5": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-phase5.ts",
-    "test:phase6": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-phase6.ts",
+    "test:workout": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-workout.ts",
+    "test:history": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-history.ts",
+    "test:exercises": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-exercises.ts",
+    "test:profile-sync": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-profile-sync.ts",
     "postinstall": "patch-package"
   },
   "dependencies": {

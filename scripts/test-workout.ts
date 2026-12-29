@@ -21,14 +21,14 @@ function assert(condition: boolean, name: string, errorMsg?: string, details?: a
   }
 }
 
-async function runPhase3Audit() {
+async function runWorkoutTests() {
   console.log("\n=======================================================");
-  console.log("   🏋️‍♂️ MINLIFT PHASE 3 COMPREHENSIVE AUTOMATED AUDIT");
+  console.log("Workout logging integration tests");
   console.log("=======================================================\n");
 
-  const testEmail = `phase3_tester_${Date.now()}@minlift.test`;
+  const testEmail = `workout-${Date.now()}@minlift.test`;
   const testPassword = "Password123!";
-  const testName = "Phase 3 Lifter";
+  const testName = "Workout logging tester";
 
   // -----------------------------------------------------------------
   // 1. AUTH & PROFILE TRIGGER
@@ -328,9 +328,9 @@ async function runPhase3Audit() {
   console.log("\n=======================================================");
   const passedCount = results.filter((r) => r.passed).length;
   const totalCount = results.length;
-  console.log(`   🏁 AUDIT RESULT: ${passedCount}/${totalCount} TESTS PASSED`);
+  console.log(`${passedCount}/${totalCount} tests passed`);
   if (passedCount === totalCount) {
-    console.log("   🎉 ALL PHASE 3 REPAIRS & PERSISTENCE VERIFIED!");
+    console.log("Workout logging tests passed.");
   } else {
     console.log("   ⚠️ SOME TESTS FAILED. CHECK LOG ABOVE.");
   }
@@ -339,7 +339,7 @@ async function runPhase3Audit() {
   process.exit(passedCount === totalCount ? 0 : 1);
 }
 
-runPhase3Audit().catch((err) => {
+runWorkoutTests().catch((err) => {
   console.error("Unhandled test runner exception:", err);
   process.exit(1);
 });
