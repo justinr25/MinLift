@@ -9,13 +9,12 @@ import {
   ScrollView,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useRouter, Link, Href } from "expo-router";
+import { Link, Href } from "expo-router";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { PrimaryButton } from "../../src/components/ui/PrimaryButton";
 import { useAuthStore } from "../../src/stores/auth-store";
 
 export default function SignInScreen() {
-  const router = useRouter();
   const { signIn, signInDemo, isLoading } = useAuthStore();
 
   const [email, setEmail] = useState("");
@@ -126,7 +125,7 @@ export default function SignInScreen() {
 
           {/* Footer Navigation Link */}
           <View className="flex-row items-center justify-center">
-            <Text className="text-[14px] text-secondary">Don't have an account? </Text>
+            <Text className="text-[14px] text-secondary">Don&apos;t have an account? </Text>
             <Link href={"/(auth)/sign-up" as Href} asChild>
               <TouchableOpacity
                 activeOpacity={0.7}

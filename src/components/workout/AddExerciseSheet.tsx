@@ -74,7 +74,7 @@ export const AddExerciseSheet: React.FC<AddExerciseSheetProps> = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [customExercises, setCustomExercises] = useState<
-    Array<{ id: string; name: string; category: string; notes?: string | null }>
+    { id: string; name: string; category: string; notes?: string | null }[]
   >([]);
 
   const storeExercises = useExerciseStore((state) => state.exercises);

@@ -17,13 +17,15 @@ A high-contrast minimalist, offline-capable universal (iOS, Android, Web) workou
 
 ## Prerequisites
 
-1. Node.js (`v20+` or `v22+`) and npm
+1. Node.js (see `.nvmrc`) and npm
 2. Docker Desktop (running in the background for local Supabase)
 3. Xcode and iOS Simulator (for running the simulated iPhone on macOS)
 
 ---
 
 ## Development Workflow
+
+From the project root, run `nvm use` if you use nvm, then `npm ci` to install dependencies.
 
 ### Step 1: Start Local Supabase (Backend)
 
@@ -82,18 +84,30 @@ While `npx expo start` is running in the terminal:
 
 ---
 
-## Automated Testing Suite
+## Local checks and CI
 
-MinLift includes end-to-end integration test runners that execute directly against local Supabase PostgreSQL:
+Run `npm run check` before committing code. It runs the following checks in order and stops at the first failure. They work without Docker, app credentials or a simulator.
+
+| Command                | Checks                                   |
+| ---------------------- | ---------------------------------------- |
+| `npm run typecheck`    | Strict TypeScript                        |
+| `npm run lint`         | Expo ESLint rules, including React Hooks |
+| `npm run format:check` | Prettier formatting                      |
+| `npm run test:unit`    | Jest unit tests with the Expo preset     |
+
+Use `npm run lint:fix` or `npm run format` to apply fixes, then review the diff. ESLint tracks existing React Hook findings by file and rule in `eslint-suppressions.json`. When fixing those findings, run `npx eslint . --prune-suppressions` and review the reduced counts.
+
+GitHub Actions runs `npm ci` and `npm run check` on Ubuntu for pull requests and pushes to `main`. A direct push is checked after it lands. CI does not deploy the app.
+
+## Integration tests
+
+Start a disposable local Supabase stack and confirm the test client points to it. These tests create accounts and write workout data. Run `npm run test:integration` for all four suites or choose one:
 
 ```bash
 npm run test:workout        # Workout setup, set logging and saving
 npm run test:history        # History and workout edits
 npm run test:exercises      # Exercise catalog, notes and templates
 npm run test:profile-sync   # Profile, volume stats and offline sync
-
-# Run full project type check
-npm run check         # npx tsc --noEmit (strict typecheck)
 ```
 
 ---

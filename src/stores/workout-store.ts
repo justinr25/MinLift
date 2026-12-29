@@ -260,7 +260,6 @@ export const useWorkoutStore = create<WorkoutState>()(
       updateSet: async (setId: string, reps: number, weight: number) => {
         const { currentDetail } = get();
         if (!currentDetail) return;
-        const prevDetail = currentDetail;
 
         // 1. Optimistically update currentDetail in state
         const updatedExercises = currentDetail.exercises.map((ex) => ({

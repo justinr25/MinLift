@@ -2,6 +2,7 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   content: ["./app/**/*.{js,jsx,ts,tsx}", "./src/**/*.{js,jsx,ts,tsx}"],
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- NativeWind ships a CommonJS preset without declarations.
   presets: [require("nativewind/preset")],
   theme: {
     extend: {

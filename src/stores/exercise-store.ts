@@ -33,7 +33,7 @@ export interface ExercisePerformanceSession {
   bestReps: number;
 }
 
-export const DEFAULT_EXERCISES: Array<{ name: string; category: string }> = [
+export const DEFAULT_EXERCISES: { name: string; category: string }[] = [
   { name: "Barbell Flat Bench Press", category: "Chest" },
   { name: "Incline Dumbbell Press", category: "Chest" },
   { name: "Cable Chest Fly", category: "Chest" },

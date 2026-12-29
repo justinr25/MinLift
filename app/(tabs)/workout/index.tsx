@@ -23,7 +23,6 @@ export default function WorkoutTabScreen() {
     addExercise,
     removeExercise,
     addSet,
-    removeSet,
     updateSet,
     toggleSetComplete,
     finishWorkout,

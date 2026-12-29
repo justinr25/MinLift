@@ -1,0 +1,9 @@
+.expo/
+dist/
+web-build/
+coverage/
+docs/
+.agents/
+AGENTS.md
+expo-env.d.ts
+package-lock.json

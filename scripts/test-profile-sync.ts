@@ -9,7 +9,6 @@ import {
   processMutationQueue,
   getDeadLetterMutations,
   clearDeadLetters,
-  isValidUUID,
 } from "../src/lib/offline-queue";
 import { useSyncStore } from "../src/stores/sync-store";
 
@@ -421,7 +420,7 @@ async function runProfileSyncTests() {
   console.log("\n[6/7] Testing 5-Week Volume Calculation Logic...");
 
   // Seed sets for volume verification
-  const { data: volSet1 } = await supabase.from("workout_sets").insert({
+  await supabase.from("workout_sets").insert({
     workout_id: testWorkoutId,
     exercise_id: testExId,
     set_number: 2,

@@ -7,12 +7,23 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "check": "tsc --noEmit",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:unit",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "npm run lint -- --fix",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "test:unit": "jest --runInBand",
+    "test:integration": "npm run test:workout && npm run test:history && npm run test:exercises && npm run test:profile-sync",
     "test:workout": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-workout.ts",
     "test:history": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-history.ts",
     "test:exercises": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-exercises.ts",
     "test:profile-sync": "npx tsx -r ./scripts/setup-alias.cjs scripts/test-profile-sync.ts",
     "postinstall": "patch-package"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "watchman": false
   },
   "dependencies": {
     "@expo/metro-runtime": "~57.0.16",
@@ -41,6 +52,13 @@
   },
   "private": true,
   "devDependencies": {
-    "patch-package": "^8.0.1"
+    "@react-native/jest-preset": "^0.86.3",
+    "@types/jest": "^29.5.14",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~57.0.2",
+    "jest": "^29.7.0",
+    "jest-expo": "~57.0.5",
+    "patch-package": "^8.0.1",
+    "prettier": "^3.10.3"
   }
 }

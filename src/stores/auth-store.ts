@@ -267,7 +267,7 @@ export const useAuthStore = create<AuthState>()(
           }
 
           return { success: true };
-        } catch (err: any) {
+        } catch {
           await enqueueMutation("UPDATE_PREFERENCES", {
             userId: user.id,
             preferredWeightUnit: unit,
