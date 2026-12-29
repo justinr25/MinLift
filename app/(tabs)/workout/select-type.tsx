@@ -1,10 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-} from "react-native";
+import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -110,9 +105,7 @@ export default function SelectWorkoutTypeScreen() {
         >
           <Ionicons name="arrow-back" size={20} color="#000000" />
         </TouchableOpacity>
-        <Text className="text-[20px] font-bold text-primary">
-          Select Workout Type
-        </Text>
+        <Text className="text-[20px] font-bold text-primary">Select Workout Type</Text>
       </View>
 
       {/* Main List */}
@@ -139,12 +132,8 @@ export default function SelectWorkoutTypeScreen() {
                   : "bg-surface border-border-subtle"
               }`}
             >
-              <Text className="text-[18px] font-semibold text-primary">
-                {type.name}
-              </Text>
-              {isSelected ? (
-                <Ionicons name="checkmark-circle" size={22} color="#000000" />
-              ) : null}
+              <Text className="text-[18px] font-semibold text-primary">{type.name}</Text>
+              {isSelected ? <Ionicons name="checkmark-circle" size={22} color="#000000" /> : null}
             </TouchableOpacity>
           );
         })}
@@ -162,11 +151,7 @@ export default function SelectWorkoutTypeScreen() {
 
       {/* Bottom Actions */}
       <View className="px-5 py-4 border-t border-border-subtle bg-white">
-        <PrimaryButton
-          title="Next"
-          onPress={handleNext}
-          disabled={!selectedTypeId}
-        />
+        <PrimaryButton title="Next" onPress={handleNext} disabled={!selectedTypeId} />
       </View>
     </SafeAreaView>
   );

@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  Text,
-  TouchableOpacity,
-  ActivityIndicator,
-  TouchableOpacityProps,
-} from "react-native";
+import { Text, TouchableOpacity, ActivityIndicator, TouchableOpacityProps } from "react-native";
 
 export interface PrimaryButtonProps extends TouchableOpacityProps {
   title: string;
@@ -68,9 +63,7 @@ export function PrimaryButton({
       ) : (
         <>
           {icon ? <>{icon}</> : null}
-          <Text
-            className={`text-[17px] text-center ${icon ? "ml-2" : ""} ${getTextStyles()}`}
-          >
+          <Text className={`text-[17px] text-center ${icon ? "ml-2" : ""} ${getTextStyles()}`}>
             {title}
           </Text>
         </>

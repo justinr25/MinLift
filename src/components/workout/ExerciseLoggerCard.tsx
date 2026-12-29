@@ -29,9 +29,7 @@ export const ExerciseLoggerCard: React.FC<ExerciseLoggerCardProps> = ({
       {/* Exercise Title Header */}
       <View className="flex-row items-center justify-between pb-3 border-b border-border-subtle mb-1">
         <View className="flex-1 mr-2">
-          <Text className="text-[17px] font-semibold text-primary">
-            {exercise.name}
-          </Text>
+          <Text className="text-[17px] font-semibold text-primary">{exercise.name}</Text>
           <Text className="text-[12px] font-medium text-muted uppercase tracking-wider mt-0.5">
             {exercise.category}
           </Text>
@@ -55,17 +53,13 @@ export const ExerciseLoggerCard: React.FC<ExerciseLoggerCardProps> = ({
             color="#6B7280"
             style={{ marginTop: 2, marginRight: 6 }}
           />
-          <Text className="text-[12px] text-secondary leading-4 flex-1">
-            {exercise.notes}
-          </Text>
+          <Text className="text-[12px] text-secondary leading-4 flex-1">{exercise.notes}</Text>
         </View>
       ) : null}
 
       {/* Table Column Headers */}
       <View className="flex-row items-center justify-between py-2 border-b border-border-subtle/60">
-        <Text className="w-8 text-center text-[12px] font-semibold text-muted uppercase">
-          Set
-        </Text>
+        <Text className="w-8 text-center text-[12px] font-semibold text-muted uppercase">Set</Text>
         <Text className="flex-1 text-center text-[12px] font-semibold text-muted uppercase">
           Reps
         </Text>
@@ -100,9 +94,7 @@ export const ExerciseLoggerCard: React.FC<ExerciseLoggerCardProps> = ({
         className="flex-row items-center justify-center py-2.5 mt-2 bg-white rounded-lg border border-border-subtle"
       >
         <Ionicons name="add" size={18} color="#000000" />
-        <Text className="text-[14px] font-semibold text-primary ml-1">
-          Add Set
-        </Text>
+        <Text className="text-[14px] font-semibold text-primary ml-1">Add Set</Text>
       </TouchableOpacity>
     </CardContainer>
   );

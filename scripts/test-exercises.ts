@@ -100,7 +100,11 @@ async function runExercisesTests() {
     .eq("user_id", userId)
     .eq("is_archived", false);
 
-  assert(!dbExError && !!dbExercises, "Direct DB query for user exercises succeeds", dbExError?.message);
+  assert(
+    !dbExError && !!dbExercises,
+    "Direct DB query for user exercises succeeds",
+    dbExError?.message
+  );
   assert(
     (dbExercises?.length || 0) >= DEFAULT_EXERCISES.length,
     `PostgreSQL has at least 20 exercises seeded for user (got ${dbExercises?.length})`
@@ -115,7 +119,8 @@ async function runExercisesTests() {
   console.log("\n[3/8] Testing Custom Exercise Creation...");
   const customExName = `Custom Incline Hex Press ${Date.now()}`;
   const customCategory = "Chest";
-  const customNotes = "Seat angle 30 degrees, touch dumbbells at peak contraction, slow 3s eccentric.";
+  const customNotes =
+    "Seat angle 30 degrees, touch dumbbells at peak contraction, slow 3s eccentric.";
 
   const createRes = await useExerciseStore.getState().createExercise({
     name: customExName,
@@ -143,9 +148,16 @@ async function runExercisesTests() {
     .eq("id", createdExercise.id)
     .single();
 
-  assert(!dbCustomError && !!dbCustomEx, "Custom exercise row exists in PostgreSQL", dbCustomError?.message);
+  assert(
+    !dbCustomError && !!dbCustomEx,
+    "Custom exercise row exists in PostgreSQL",
+    dbCustomError?.message
+  );
   assert(dbCustomEx?.notes === customNotes, "Custom exercise notes match in PostgreSQL");
-  assert(dbCustomEx?.is_archived === false, "Custom exercise has is_archived = false in PostgreSQL");
+  assert(
+    dbCustomEx?.is_archived === false,
+    "Custom exercise has is_archived = false in PostgreSQL"
+  );
 
   // -----------------------------------------------------------------
   // 4. PERSISTENT NOTES UPDATE WITH BLUR AUTO-SAVE
@@ -159,9 +171,7 @@ async function runExercisesTests() {
   assert(updateNotesRes.success, "updateExerciseNotes returned success: true");
 
   // Check Zustand state updated
-  const storedItem = useExerciseStore
-    .getState()
-    .exercises.find((e) => e.id === createdExercise.id);
+  const storedItem = useExerciseStore.getState().exercises.find((e) => e.id === createdExercise.id);
   assert(storedItem?.notes === updatedNotes, "Zustand store reflects updated notes immediately");
 
   // Query Supabase directly
@@ -171,7 +181,10 @@ async function runExercisesTests() {
     .eq("id", createdExercise.id)
     .single();
 
-  assert(dbNotesCheck?.notes === updatedNotes, "Supabase PostgreSQL notes column matches updated notes");
+  assert(
+    dbNotesCheck?.notes === updatedNotes,
+    "Supabase PostgreSQL notes column matches updated notes"
+  );
 
   // -----------------------------------------------------------------
   // 5. LINKED WORKOUT TEMPLATES TOGGLE
@@ -185,7 +198,8 @@ async function runExercisesTests() {
     .order("sort_order");
 
   assert((workoutTypes || []).length > 0, "Workout types are available in DB");
-  const pushType = workoutTypes!.find((t) => t.name.toLowerCase().includes("push")) || workoutTypes![0];
+  const pushType =
+    workoutTypes!.find((t) => t.name.toLowerCase().includes("push")) || workoutTypes![0];
 
   // Fetch detail first
   await useExerciseStore.getState().fetchExerciseDetail(createdExercise.id);
@@ -195,7 +209,10 @@ async function runExercisesTests() {
     .getState()
     .toggleLinkedTemplate(createdExercise.id, pushType.id);
 
-  assert(linkRes1.success && linkRes1.linked === true, "toggleLinkedTemplate links template (linked: true)");
+  assert(
+    linkRes1.success && linkRes1.linked === true,
+    "toggleLinkedTemplate links template (linked: true)"
+  );
 
   // Check state
   const linkedIds1 = useExerciseStore.getState().linkedTemplateIds[createdExercise.id] || [];
@@ -216,10 +233,16 @@ async function runExercisesTests() {
     .getState()
     .toggleLinkedTemplate(createdExercise.id, pushType.id);
 
-  assert(linkRes2.success && linkRes2.linked === false, "toggleLinkedTemplate unlinks template (linked: false)");
+  assert(
+    linkRes2.success && linkRes2.linked === false,
+    "toggleLinkedTemplate unlinks template (linked: false)"
+  );
 
   const linkedIds2 = useExerciseStore.getState().linkedTemplateIds[createdExercise.id] || [];
-  assert(!linkedIds2.includes(pushType.id), "Store linkedTemplateIds no longer contains push template ID");
+  assert(
+    !linkedIds2.includes(pushType.id),
+    "Store linkedTemplateIds no longer contains push template ID"
+  );
 
   // Check junction table deleted in PostgreSQL
   const { data: junctionRow2 } = await supabase
@@ -286,7 +309,10 @@ async function runExercisesTests() {
   assert(!!detail, "fetchExerciseDetail successfully returns exercise detail");
 
   const sessions = useExerciseStore.getState().performanceHistory[createdExercise.id] || [];
-  assert(sessions.length === 1, `Performance history has exactly 1 session (got ${sessions.length})`);
+  assert(
+    sessions.length === 1,
+    `Performance history has exactly 1 session (got ${sessions.length})`
+  );
 
   if (sessions.length > 0) {
     const s = sessions[0];
@@ -367,14 +393,17 @@ async function runExercisesTests() {
   const activeExercises = useActiveWorkoutStore.getState().exercises;
   assert(activeExercises.length === 1, "Active workout has 1 exercise added");
   assert(
-    activeExercises[0].notes === "Tuck elbows 45 deg, arch upper back, grip bar with white knuckles.",
+    activeExercises[0].notes ===
+      "Tuck elbows 45 deg, arch upper back, grip bar with white knuckles.",
     "ActiveExercise preserves persistent notes for display on ExerciseLoggerCard"
   );
 
   useActiveWorkoutStore.getState().discardWorkout();
 
   // Verify Zustand persist storage for exercise-store
-  const persistedRaw = (globalThis as any).window?.localStorage?.getItem("minlift-exercise-storage");
+  const persistedRaw = (globalThis as any).window?.localStorage?.getItem(
+    "minlift-exercise-storage"
+  );
   assert(!!persistedRaw, "minlift-exercise-storage exists in localStorage cache");
   if (persistedRaw) {
     const parsed = JSON.parse(persistedRaw);

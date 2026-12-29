@@ -30,9 +30,7 @@ export function HeroStartButton({
         </Text>
       </TouchableOpacity>
       {subtext ? (
-        <Text className="text-secondary text-[13px] text-center mt-4">
-          {subtext}
-        </Text>
+        <Text className="text-secondary text-[13px] text-center mt-4">{subtext}</Text>
       ) : null}
     </View>
   );

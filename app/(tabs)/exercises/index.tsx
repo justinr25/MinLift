@@ -20,37 +20,14 @@ import { ChipPicker } from "../../../src/components/ui/ChipPicker";
 import { DashedActionCard } from "../../../src/components/ui/DashedActionCard";
 import { PrimaryButton } from "../../../src/components/ui/PrimaryButton";
 
-const CATEGORY_TABS = [
-  "All",
-  "Chest",
-  "Back",
-  "Shoulders",
-  "Arms",
-  "Legs",
-  "Core",
-  "Other",
-];
+const CATEGORY_TABS = ["All", "Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Other"];
 
-const ORDERED_CATEGORIES = [
-  "Chest",
-  "Back",
-  "Shoulders",
-  "Arms",
-  "Legs",
-  "Core",
-  "Other",
-];
+const ORDERED_CATEGORIES = ["Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Other"];
 
 export default function ExercisesCatalogScreen() {
   const router = useRouter();
   const { user } = useAuthStore();
-  const {
-    exercises,
-    isLoading,
-    isSaving,
-    fetchExercises,
-    createExercise,
-  } = useExerciseStore();
+  const { exercises, isLoading, isSaving, fetchExercises, createExercise } = useExerciseStore();
   const preferredUnit = useAuthStore((s) => s.profile?.preferred_weight_unit) || "lbs";
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -77,8 +54,7 @@ export default function ExercisesCatalogScreen() {
         ex.category.toLowerCase().includes(searchQuery.toLowerCase().trim());
 
       const matchesCategory =
-        selectedCategory === "All" ||
-        ex.category.toLowerCase() === selectedCategory.toLowerCase();
+        selectedCategory === "All" || ex.category.toLowerCase() === selectedCategory.toLowerCase();
 
       return matchesSearch && matchesCategory;
     });
@@ -90,9 +66,7 @@ export default function ExercisesCatalogScreen() {
 
     // Group in preferred ordered sequence
     ORDERED_CATEGORIES.forEach((cat) => {
-      const items = filteredExercises.filter(
-        (e) => e.category.toLowerCase() === cat.toLowerCase()
-      );
+      const items = filteredExercises.filter((e) => e.category.toLowerCase() === cat.toLowerCase());
       if (items.length > 0) {
         groups.push({ category: cat.toUpperCase(), data: items });
       }
@@ -100,10 +74,7 @@ export default function ExercisesCatalogScreen() {
 
     // Check for any miscellaneous categories not in standard list
     const otherItems = filteredExercises.filter(
-      (e) =>
-        !ORDERED_CATEGORIES.some(
-          (c) => c.toLowerCase() === e.category.toLowerCase()
-        )
+      (e) => !ORDERED_CATEGORIES.some((c) => c.toLowerCase() === e.category.toLowerCase())
     );
     if (otherItems.length > 0) {
       groups.push({ category: "OTHER", data: otherItems });
@@ -143,12 +114,8 @@ export default function ExercisesCatalogScreen() {
     <SafeAreaView className="flex-1 bg-canvas">
       {/* Top Header */}
       <View className="px-5 pt-4 pb-2 bg-canvas">
-        <Text className="text-[28px] font-bold text-primary tracking-tight">
-          Exercises
-        </Text>
-        <Text className="text-[14px] text-secondary mt-0.5">
-          Catalog & persistent form cues
-        </Text>
+        <Text className="text-[28px] font-bold text-primary tracking-tight">Exercises</Text>
+        <Text className="text-[14px] text-secondary mt-0.5">Catalog & persistent form cues</Text>
 
         {/* Search Bar matching Wireframe 9 */}
         <View className="mt-4 mb-2 flex-row items-center bg-surface border border-border-subtle rounded-xl px-3.5 h-[48px]">
@@ -188,11 +155,7 @@ export default function ExercisesCatalogScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingBottom: 100 }}
         refreshControl={
-          <RefreshControl
-            refreshing={isLoading}
-            onRefresh={fetchExercises}
-            tintColor="#000000"
-          />
+          <RefreshControl refreshing={isLoading} onRefresh={fetchExercises} tintColor="#000000" />
         }
       >
         {/* Loading Indicator for initial load */}
@@ -207,9 +170,7 @@ export default function ExercisesCatalogScreen() {
         {filteredExercises.length === 0 && !isLoading && (
           <View className="py-12 px-4 items-center justify-center bg-surface rounded-2xl border border-border-subtle my-3">
             <Ionicons name="search-outline" size={32} color="#9CA3AF" />
-            <Text className="text-[16px] font-semibold text-primary mt-2">
-              No Exercises Found
-            </Text>
+            <Text className="text-[16px] font-semibold text-primary mt-2">No Exercises Found</Text>
             <Text className="text-[13px] text-secondary text-center mt-1">
               {searchQuery
                 ? `No exercises match "${searchQuery}". Tap below to create it.`
@@ -236,13 +197,9 @@ export default function ExercisesCatalogScreen() {
               >
                 {/* Left: Name and Last Performed Subtitle */}
                 <View className="flex-1 mr-3">
-                  <Text className="text-[16px] font-semibold text-primary">
-                    {ex.name}
-                  </Text>
+                  <Text className="text-[16px] font-semibold text-primary">{ex.name}</Text>
                   <Text className="text-[13px] text-secondary mt-0.5">
-                    {ex.lastPerformedAt
-                      ? `Last: ${ex.lastPerformedAt}`
-                      : "Not performed yet"}
+                    {ex.lastPerformedAt ? `Last: ${ex.lastPerformedAt}` : "Not performed yet"}
                   </Text>
                 </View>
 
@@ -295,9 +252,7 @@ export default function ExercisesCatalogScreen() {
             >
               {/* Modal Header */}
               <View className="flex-row items-center justify-between mb-4">
-                <Text className="text-[20px] font-bold text-primary">
-                  Create Exercise
-                </Text>
+                <Text className="text-[20px] font-bold text-primary">Create Exercise</Text>
                 <TouchableOpacity
                   activeOpacity={0.7}
                   hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}

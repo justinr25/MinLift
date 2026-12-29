@@ -25,8 +25,14 @@ interface WeekVolumeBucket {
 
 export default function ProfileTabScreen() {
   const router = useRouter();
-  const { user, profile, isDemo, isLoading: isAuthLoading, signOut, updatePreferredUnit } =
-    useAuthStore();
+  const {
+    user,
+    profile,
+    isDemo,
+    isLoading: isAuthLoading,
+    signOut,
+    updatePreferredUnit,
+  } = useAuthStore();
   const { isOnline, isSyncing, pendingCount, syncNow } = useOfflineSync();
 
   const [isUpdatingUnit, setIsUpdatingUnit] = useState(false);
@@ -96,7 +102,8 @@ export default function ProfileTabScreen() {
 
       const { data: setsData } = await supabase
         .from("workout_sets")
-        .select(`
+        .select(
+          `
           weight,
           reps,
           is_completed,
@@ -106,7 +113,8 @@ export default function ProfileTabScreen() {
             user_id,
             deleted_at
           )
-        `)
+        `
+        )
         .eq("is_completed", true)
         .eq("workouts.user_id", user.id)
         .is("workouts.deleted_at", null)
@@ -158,7 +166,10 @@ export default function ProfileTabScreen() {
       setWeeklyBuckets(buckets);
       setTotalVolumeAllTime(fiveWeekVol);
     } catch (err) {
-      console.warn("Notice loading profile volume stats from Supabase, attempting local store fallback:", err);
+      console.warn(
+        "Notice loading profile volume stats from Supabase, attempting local store fallback:",
+        err
+      );
       // Fallback: estimate stats from cached workout-store sessions
       try {
         const { useWorkoutStore } = await import("../../src/stores/workout-store");
@@ -236,12 +247,8 @@ export default function ProfileTabScreen() {
       >
         {/* Top Header matching Wireframe 11 */}
         <View className="mb-6">
-          <Text className="text-[28px] font-bold text-primary tracking-tight">
-            Profile
-          </Text>
-          <Text className="text-[14px] text-secondary mt-0.5">
-            Account & preferences
-          </Text>
+          <Text className="text-[28px] font-bold text-primary tracking-tight">Profile</Text>
+          <Text className="text-[14px] text-secondary mt-0.5">Account & preferences</Text>
         </View>
 
         {/* User Card matching Wireframe 11 */}
@@ -256,9 +263,7 @@ export default function ProfileTabScreen() {
             <Text className="text-[18px] font-bold text-primary tracking-tight" numberOfLines={1}>
               {displayName}
             </Text>
-            <Text className="text-[13px] text-secondary mt-0.5">
-              Lifting since {memberSince}
-            </Text>
+            <Text className="text-[13px] text-secondary mt-0.5">Lifting since {memberSince}</Text>
             {!isDemo && user?.email ? (
               <Text className="text-[12px] text-muted mt-0.5" numberOfLines={1}>
                 {user.email}
@@ -282,7 +287,8 @@ export default function ProfileTabScreen() {
             </View>
 
             <Text className="text-[13px] text-secondary leading-5 mb-6">
-              Graphical breakdowns of your historical push/pull loads, session frequencies, and strength gains will appear here.
+              Graphical breakdowns of your historical push/pull loads, session frequencies, and
+              strength gains will appear here.
             </Text>
 
             {/* 5-Bar Volume Preview matching Wireframe 11 */}
@@ -308,11 +314,7 @@ export default function ProfileTabScreen() {
                       <View
                         style={{ height: barHeight, width: 34 }}
                         className={`rounded-md transition-all ${
-                          isPeak
-                            ? "bg-primary"
-                            : hasAnyVolume
-                            ? "bg-[#E5E7EB]"
-                            : "bg-border-subtle"
+                          isPeak ? "bg-primary" : hasAnyVolume ? "bg-[#E5E7EB]" : "bg-border-subtle"
                         }`}
                       />
                       {/* Bucket Label */}
@@ -381,9 +383,7 @@ export default function ProfileTabScreen() {
                 {isUpdatingUnit ? (
                   <ActivityIndicator size="small" color="#000000" />
                 ) : (
-                  <Text className="text-[13px] font-semibold text-primary">
-                    Toggle
-                  </Text>
+                  <Text className="text-[13px] font-semibold text-primary">Toggle</Text>
                 )}
               </TouchableOpacity>
             </View>
@@ -396,17 +396,15 @@ export default function ProfileTabScreen() {
               className="flex-row items-center justify-between p-4"
             >
               <View className="flex-1 mr-3">
-                <Text className="text-[15px] font-semibold text-primary">
-                  Backup & Sync
-                </Text>
+                <Text className="text-[15px] font-semibold text-primary">Backup & Sync</Text>
                 <Text className="text-[12px] text-secondary mt-0.5">
                   {isSyncing
                     ? "Syncing mutations to Supabase..."
                     : pendingCount > 0
-                    ? `${pendingCount} offline mutations pending`
-                    : isOnline
-                    ? "Synced with Supabase Cloud"
-                    : "Offline mode — mutations cached locally"}
+                      ? `${pendingCount} offline mutations pending`
+                      : isOnline
+                        ? "Synced with Supabase Cloud"
+                        : "Offline mode — mutations cached locally"}
                 </Text>
               </View>
 

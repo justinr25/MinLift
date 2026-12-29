@@ -106,7 +106,10 @@ async function runProfileSyncTests() {
     .eq("id", userId)
     .single();
 
-  assert(!pErr1 && dbProfile1?.preferred_weight_unit === "kg", "PostgreSQL profiles table reflects 'kg'");
+  assert(
+    !pErr1 && dbProfile1?.preferred_weight_unit === "kg",
+    "PostgreSQL profiles table reflects 'kg'"
+  );
 
   // Toggle back to 'lbs'
   const toggleRes2 = await useAuthStore.getState().updatePreferredUnit("lbs");
@@ -167,10 +170,7 @@ async function runProfileSyncTests() {
   console.log("\n[4/7] Testing Offline Mutation Replay & Live PostgreSQL Sync...");
 
   // Seed real entities in PostgreSQL for replay verification
-  const { data: workoutTypes } = await supabase
-    .from("workout_types")
-    .select("id")
-    .limit(1);
+  const { data: workoutTypes } = await supabase.from("workout_types").select("id").limit(1);
   const workoutTypeId = workoutTypes![0].id;
 
   const { data: seededWorkout } = await supabase
@@ -254,8 +254,14 @@ async function runProfileSyncTests() {
 
   // Process the queue!
   const syncResult = await processMutationQueue();
-  assert(syncResult.processed === 4, `processMutationQueue() processed all 4 mutations (got ${syncResult.processed})`);
-  assert(syncResult.errors === 0, `processMutationQueue() completed with 0 errors (got ${syncResult.errors})`);
+  assert(
+    syncResult.processed === 4,
+    `processMutationQueue() processed all 4 mutations (got ${syncResult.processed})`
+  );
+  assert(
+    syncResult.errors === 0,
+    `processMutationQueue() completed with 0 errors (got ${syncResult.errors})`
+  );
 
   // Verify all 4 changes took effect in PostgreSQL directly!
   // 1. Check set in PostgreSQL
@@ -265,7 +271,10 @@ async function runProfileSyncTests() {
     .eq("id", testSetId)
     .single();
 
-  assert(Number(verifySet?.weight) === 225, `Replayed set weight matches 225 lbs (got ${verifySet?.weight})`);
+  assert(
+    Number(verifySet?.weight) === 225,
+    `Replayed set weight matches 225 lbs (got ${verifySet?.weight})`
+  );
   assert(Number(verifySet?.reps) === 12, `Replayed set reps matches 12 (got ${verifySet?.reps})`);
 
   // 2. Check workout notes in PostgreSQL
@@ -275,7 +284,10 @@ async function runProfileSyncTests() {
     .eq("id", testWorkoutId)
     .single();
 
-  assert(verifyWorkout?.notes === "Offline workout note replayed!", "Replayed workout notes match in PostgreSQL");
+  assert(
+    verifyWorkout?.notes === "Offline workout note replayed!",
+    "Replayed workout notes match in PostgreSQL"
+  );
 
   // 3. Check created exercise in PostgreSQL
   const { data: verifyEx } = await supabase
@@ -295,7 +307,10 @@ async function runProfileSyncTests() {
     .eq("id", userId)
     .single();
 
-  assert(verifyProfile?.preferred_weight_unit === "kg", "Replayed UPDATE_PREFERENCES matches 'kg' in PostgreSQL");
+  assert(
+    verifyProfile?.preferred_weight_unit === "kg",
+    "Replayed UPDATE_PREFERENCES matches 'kg' in PostgreSQL"
+  );
 
   // Queue should now be empty
   const remainingCount = await getPendingCount();
@@ -329,8 +344,14 @@ async function runProfileSyncTests() {
   });
 
   const syncNonUuidRes = await processMutationQueue();
-  assert(syncNonUuidRes.processed === 1, "SYNC_WORKOUT with non-UUID client IDs succeeds without Postgres crash");
-  assert(syncNonUuidRes.errors === 0, "Non-UUID IDs omitted and replaced with valid Postgres UUIDs");
+  assert(
+    syncNonUuidRes.processed === 1,
+    "SYNC_WORKOUT with non-UUID client IDs succeeds without Postgres crash"
+  );
+  assert(
+    syncNonUuidRes.errors === 0,
+    "Non-UUID IDs omitted and replaced with valid Postgres UUIDs"
+  );
 
   // 4c. Test Poison Pill Eviction to Dead-Letter Queue (DLQ)
   console.log("\n[4c] Testing Poison Pill Eviction to Dead-Letter Queue (DLQ)...");
@@ -389,7 +410,10 @@ async function runProfileSyncTests() {
   assert(typeof isConnected === "boolean", "checkConnection() returns boolean connectivity status");
 
   const emptySync = await useSyncStore.getState().syncPendingMutations();
-  assert(emptySync.processed === 0 && emptySync.errors === 0, "syncPendingMutations on empty queue returns 0/0");
+  assert(
+    emptySync.processed === 0 && emptySync.errors === 0,
+    "syncPendingMutations on empty queue returns 0/0"
+  );
 
   // -----------------------------------------------------------------
   // 6. VOLUME CALCULATION FOR 5-WEEK BARS
@@ -408,7 +432,8 @@ async function runProfileSyncTests() {
 
   const { data: volQuerySets } = await supabase
     .from("workout_sets")
-    .select(`
+    .select(
+      `
       weight,
       reps,
       is_completed,
@@ -417,7 +442,8 @@ async function runProfileSyncTests() {
         completed_at,
         user_id
       )
-    `)
+    `
+    )
     .eq("is_completed", true)
     .eq("workouts.user_id", userId)
     .not("workouts.completed_at", "is", null);

@@ -36,7 +36,8 @@ export function SetRow({
   const profileUnit = useAuthStore((s) => s.profile?.preferred_weight_unit);
   const unitLabel = getUnitLabel(weightUnit || profileUnit);
   const repsDisplay = reps !== null && reps !== undefined && reps !== "" ? String(reps) : "";
-  const weightDisplay = weight !== null && weight !== undefined && weight !== "" ? String(weight) : "";
+  const weightDisplay =
+    weight !== null && weight !== undefined && weight !== "" ? String(weight) : "";
 
   return (
     <View
@@ -46,9 +47,7 @@ export function SetRow({
     >
       {/* Set Number */}
       <View className="w-8 items-center justify-center">
-        <Text className="text-[15px] font-semibold text-primary">
-          {setNumber}
-        </Text>
+        <Text className="text-[15px] font-semibold text-primary">{setNumber}</Text>
       </View>
 
       {/* Reps Input */}
@@ -66,9 +65,7 @@ export function SetRow({
           />
         ) : (
           <View className="h-[44px] bg-surface rounded-md border border-border-subtle items-center justify-center px-2">
-            <Text className="text-[16px] font-mono text-primary">
-              {repsDisplay || "-"}
-            </Text>
+            <Text className="text-[16px] font-mono text-primary">{repsDisplay || "-"}</Text>
           </View>
         )}
       </View>
@@ -80,7 +77,9 @@ export function SetRow({
             <TextInput
               value={weightDisplay}
               onChangeText={onWeightChange}
-              placeholder={ghostWeight !== undefined && ghostWeight !== null ? String(ghostWeight) : "0"}
+              placeholder={
+                ghostWeight !== undefined && ghostWeight !== null ? String(ghostWeight) : "0"
+              }
               placeholderTextColor="#9CA3AF"
               keyboardType="decimal-pad"
               returnKeyType="done"
@@ -110,14 +109,10 @@ export function SetRow({
       >
         <View
           className={`w-7 h-7 rounded-sm items-center justify-center border ${
-            isCompleted
-              ? "bg-primary border-primary"
-              : "bg-transparent border-border-dashed"
+            isCompleted ? "bg-primary border-primary" : "bg-transparent border-border-dashed"
           }`}
         >
-          {isCompleted ? (
-            <Ionicons name="checkmark" size={18} color="#FFFFFF" />
-          ) : null}
+          {isCompleted ? <Ionicons name="checkmark" size={18} color="#FFFFFF" /> : null}
         </View>
       </TouchableOpacity>
     </View>

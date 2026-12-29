@@ -32,11 +32,7 @@ export default function TabsLayout() {
         options={{
           title: "Home",
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? "home" : "home-outline"}
-              size={24}
-              color={color}
-            />
+            <Ionicons name={focused ? "home" : "home-outline"} size={24} color={color} />
           ),
         }}
       />
@@ -46,11 +42,7 @@ export default function TabsLayout() {
           title: "Workout",
           tabBarIcon: ({ color, focused }) => (
             <View className="relative items-center justify-center">
-              <Ionicons
-                name={focused ? "barbell" : "barbell-outline"}
-                size={24}
-                color={color}
-              />
+              <Ionicons name={focused ? "barbell" : "barbell-outline"} size={24} color={color} />
               {/* Active workout indicator dot */}
               {isWorkoutActive && (
                 <View className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-primary border-2 border-white" />
@@ -64,11 +56,7 @@ export default function TabsLayout() {
         options={{
           title: "History",
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? "time" : "time-outline"}
-              size={24}
-              color={color}
-            />
+            <Ionicons name={focused ? "time" : "time-outline"} size={24} color={color} />
           ),
         }}
       />
@@ -77,11 +65,7 @@ export default function TabsLayout() {
         options={{
           title: "Exercises",
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? "list" : "list-outline"}
-              size={24}
-              color={color}
-            />
+            <Ionicons name={focused ? "list" : "list-outline"} size={24} color={color} />
           ),
         }}
       />
@@ -90,11 +74,7 @@ export default function TabsLayout() {
         options={{
           title: "Profile",
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons
-              name={focused ? "person" : "person-outline"}
-              size={24}
-              color={color}
-            />
+            <Ionicons name={focused ? "person" : "person-outline"} size={24} color={color} />
           ),
         }}
       />

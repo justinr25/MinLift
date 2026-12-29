@@ -133,7 +133,9 @@ export const useExerciseStore = create<ExerciseState>()(
           }
 
           // 2. Auto-seed default exercises ONLY if user has 0 total exercises in DB (active + archived) and is a valid UUID user
-          const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(user.id);
+          const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+            user.id
+          );
           if ((!exercisesData || exercisesData.length === 0) && isUUID) {
             const { count: totalCount } = await supabase
               .from("exercises")
@@ -193,7 +195,8 @@ export const useExerciseStore = create<ExerciseState>()(
           try {
             const { data: setsData } = await supabase
               .from("workout_sets")
-              .select(`
+              .select(
+                `
                 exercise_id,
                 weight,
                 reps,
@@ -203,7 +206,8 @@ export const useExerciseStore = create<ExerciseState>()(
                   completed_at,
                   user_id
                 )
-              `)
+              `
+              )
               .eq("is_completed", true)
               .eq("workouts.user_id", user.id)
               .not("workouts.completed_at", "is", null)
@@ -320,7 +324,8 @@ export const useExerciseStore = create<ExerciseState>()(
           // 4. Fetch performance history for this exercise
           const { data: historySets } = await supabase
             .from("workout_sets")
-            .select(`
+            .select(
+              `
               id,
               workout_id,
               set_number,
@@ -333,7 +338,8 @@ export const useExerciseStore = create<ExerciseState>()(
                 completed_at,
                 user_id
               )
-            `)
+            `
+            )
             .eq("exercise_id", exerciseId)
             .eq("is_completed", true)
             .eq("workouts.user_id", user.id)
@@ -568,7 +574,10 @@ export const useExerciseStore = create<ExerciseState>()(
             .eq("id", exerciseId);
 
           if (error) {
-            console.warn("Notice updating exercise notes in Supabase, enqueuing offline mutation:", error.message);
+            console.warn(
+              "Notice updating exercise notes in Supabase, enqueuing offline mutation:",
+              error.message
+            );
             await enqueueMutation("UPDATE_EXERCISE_NOTES", { exerciseId, notes: trimmed || null });
             return { success: true };
           }
@@ -616,12 +625,10 @@ export const useExerciseStore = create<ExerciseState>()(
             }
             return { success: true, linked: false };
           } else {
-            const { error } = await supabase
-              .from("workout_type_exercises")
-              .insert({
-                workout_type_id: workoutTypeId,
-                exercise_id: exerciseId,
-              });
+            const { error } = await supabase.from("workout_type_exercises").insert({
+              workout_type_id: workoutTypeId,
+              exercise_id: exerciseId,
+            });
 
             if (error) {
               console.warn("Error linking template:", error.message);
@@ -659,7 +666,10 @@ export const useExerciseStore = create<ExerciseState>()(
           set({ isSaving: false });
 
           if (error) {
-            console.warn("Notice archiving exercise in Supabase, enqueuing offline mutation:", error.message);
+            console.warn(
+              "Notice archiving exercise in Supabase, enqueuing offline mutation:",
+              error.message
+            );
             await enqueueMutation("ARCHIVE_EXERCISE", { exerciseId });
             return { success: true };
           }

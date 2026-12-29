@@ -119,12 +119,8 @@ export default function HomeScreen() {
         {/* Top Header */}
         <View className="flex-row items-center justify-between mb-6">
           <View>
-            <Text className="text-[28px] font-bold text-primary tracking-tight">
-              MinLift
-            </Text>
-            <Text className="text-[15px] text-secondary mt-0.5">
-              Welcome back, {displayName}
-            </Text>
+            <Text className="text-[28px] font-bold text-primary tracking-tight">MinLift</Text>
+            <Text className="text-[15px] text-secondary mt-0.5">Welcome back, {displayName}</Text>
           </View>
           <TouchableOpacity
             activeOpacity={0.7}
@@ -149,9 +145,7 @@ export default function HomeScreen() {
                   <Text className="text-white text-[15px] font-semibold">
                     Workout in Progress: {activeTypeName}
                   </Text>
-                  <Text className="text-muted text-[13px]">
-                    Tap to resume logging
-                  </Text>
+                  <Text className="text-muted text-[13px]">Tap to resume logging</Text>
                 </View>
               </View>
               <Ionicons name="chevron-forward" size={20} color="#FFFFFF" />
@@ -168,9 +162,7 @@ export default function HomeScreen() {
           {lastWorkout ? (
             <CardContainer>
               <View className="flex-row items-center justify-between mb-2">
-                <Text className="text-[20px] font-bold text-primary">
-                  {lastWorkout.typeName}
-                </Text>
+                <Text className="text-[20px] font-bold text-primary">{lastWorkout.typeName}</Text>
                 <View className="bg-white border border-border-subtle px-2.5 py-1 rounded-full">
                   <Text className="text-[12px] font-medium text-secondary">
                     {lastWorkout.completedAt}
@@ -188,16 +180,15 @@ export default function HomeScreen() {
                 <View className="flex-row items-center ml-3">
                   <Ionicons name="barbell-outline" size={15} color="#6B7280" />
                   <Text className="text-[14px] text-secondary ml-1">
-                    {lastWorkout.exerciseCount} {lastWorkout.exerciseCount === 1 ? "exercise" : "exercises"} completed
+                    {lastWorkout.exerciseCount}{" "}
+                    {lastWorkout.exerciseCount === 1 ? "exercise" : "exercises"} completed
                   </Text>
                 </View>
               </View>
             </CardContainer>
           ) : (
             <CardContainer className="py-5">
-              <Text className="text-[16px] font-semibold text-primary">
-                No Workouts Logged Yet
-              </Text>
+              <Text className="text-[16px] font-semibold text-primary">No Workouts Logged Yet</Text>
               <Text className="text-[13px] text-secondary mt-1 leading-5">
                 Start a new session below to see your workout summary here.
               </Text>
@@ -213,9 +204,7 @@ export default function HomeScreen() {
 
           <CardContainer>
             <View className="flex-row items-center justify-between mb-4">
-              <Text className="text-[15px] font-semibold text-primary">
-                This Week
-              </Text>
+              <Text className="text-[15px] font-semibold text-primary">This Week</Text>
               <Text className="text-[14px] text-secondary">
                 {weeklySessions.count} {weeklySessions.count === 1 ? "session" : "sessions"} logged
               </Text>
@@ -227,19 +216,13 @@ export default function HomeScreen() {
                 const isLogged = weeklySessions.activeDayIndices.includes(idx);
                 return (
                   <View key={idx} className="items-center">
-                    <Text className="text-[12px] font-medium text-muted mb-2">
-                      {day}
-                    </Text>
+                    <Text className="text-[12px] font-medium text-muted mb-2">{day}</Text>
                     <View
                       className={`w-8 h-8 rounded-full items-center justify-center ${
-                        isLogged
-                          ? "bg-primary"
-                          : "bg-white border border-border-subtle"
+                        isLogged ? "bg-primary" : "bg-white border border-border-subtle"
                       }`}
                     >
-                      {isLogged ? (
-                        <Ionicons name="checkmark" size={16} color="#FFFFFF" />
-                      ) : null}
+                      {isLogged ? <Ionicons name="checkmark" size={16} color="#FFFFFF" /> : null}
                     </View>
                   </View>
                 );
@@ -249,15 +232,10 @@ export default function HomeScreen() {
         </View>
 
         {/* QUICK START SHORTCUT */}
-        <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={() => router.push("/(tabs)/workout" as any)}
-        >
+        <TouchableOpacity activeOpacity={0.8} onPress={() => router.push("/(tabs)/workout" as any)}>
           <CardContainer className="border-dashed border-[1.5px] border-border-dashed items-center py-6">
             <Ionicons name="add-circle-outline" size={32} color="#000000" />
-            <Text className="text-[16px] font-semibold text-primary mt-2">
-              Start a New Workout
-            </Text>
+            <Text className="text-[16px] font-semibold text-primary mt-2">Start a New Workout</Text>
             <Text className="text-[13px] text-secondary mt-1">
               Go to Workout tab to choose routine
             </Text>

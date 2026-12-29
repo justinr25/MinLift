@@ -214,7 +214,10 @@ async function runWorkoutTests() {
   console.log("\n[5/6] Testing finishWorkout() & Live Supabase Persistence...");
   const finishRes = await useActiveWorkoutStore.getState().finishWorkout();
   assert(finishRes.success, "finishWorkout() completes with success: true", finishRes.error);
-  assert(!useActiveWorkoutStore.getState().isActive, "Active state resets to idle after successful finish");
+  assert(
+    !useActiveWorkoutStore.getState().isActive,
+    "Active state resets to idle after successful finish"
+  );
 
   // Verify rows in PostgreSQL
   const { data: savedWorkouts, error: fetchWorkoutError } = await supabase
@@ -224,16 +227,16 @@ async function runWorkoutTests() {
     .not("completed_at", "is", null)
     .order("completed_at", { ascending: false });
 
-  assert(!fetchWorkoutError && (savedWorkouts || []).length > 0, "Workout record saved in PostgreSQL");
+  assert(
+    !fetchWorkoutError && (savedWorkouts || []).length > 0,
+    "Workout record saved in PostgreSQL"
+  );
   const latestWorkout = savedWorkouts![0];
   assert(
     latestWorkout.workout_type_id === defaultTypes![0].id,
     "Workout record links to correct workout_type_id"
   );
-  assert(
-    latestWorkout.location_id === locationId,
-    "Workout record links to correct location_id"
-  );
+  assert(latestWorkout.location_id === locationId, "Workout record links to correct location_id");
   assert(
     (latestWorkout.workout_sets || []).length >= 2,
     "Workout sets saved accurately in workout_sets table",
@@ -266,11 +269,15 @@ async function runWorkoutTests() {
     name: "Incline Dumbbell Press",
     category: "Chest",
   });
-  useActiveWorkoutStore.getState().updateSet("ex-incline", useActiveWorkoutStore.getState().exercises[0].sets[0].id, {
-    reps: "10",
-    weight: "60",
-  });
-  useActiveWorkoutStore.getState().toggleSetComplete("ex-incline", useActiveWorkoutStore.getState().exercises[0].sets[0].id);
+  useActiveWorkoutStore
+    .getState()
+    .updateSet("ex-incline", useActiveWorkoutStore.getState().exercises[0].sets[0].id, {
+      reps: "10",
+      weight: "60",
+    });
+  useActiveWorkoutStore
+    .getState()
+    .toggleSetComplete("ex-incline", useActiveWorkoutStore.getState().exercises[0].sets[0].id);
 
   // Finish workout with custom type
   const customFinishRes = await useActiveWorkoutStore.getState().finishWorkout();
@@ -300,15 +307,20 @@ async function runWorkoutTests() {
     name: "Temporary Exercise",
     category: "Other",
   });
-  useActiveWorkoutStore.getState().updateSet("ex-temp", useActiveWorkoutStore.getState().exercises[0].sets[0].id, {
-    reps: "5",
-    weight: "225",
-  });
+  useActiveWorkoutStore
+    .getState()
+    .updateSet("ex-temp", useActiveWorkoutStore.getState().exercises[0].sets[0].id, {
+      reps: "5",
+      weight: "225",
+    });
 
   // Temporarily sign out to force failure
   useAuthStore.setState({ user: null });
   const failedRes = await useActiveWorkoutStore.getState().finishWorkout();
-  assert(!failedRes.success, "finishWorkout() correctly returns success: false when unauthenticated");
+  assert(
+    !failedRes.success,
+    "finishWorkout() correctly returns success: false when unauthenticated"
+  );
   assert(
     useActiveWorkoutStore.getState().isActive,
     "CRITICAL FIX: Active workout is NOT discarded on error (user data preserved!)"
@@ -320,7 +332,10 @@ async function runWorkoutTests() {
 
   // Explicit discard should cleanly reset
   useActiveWorkoutStore.getState().discardWorkout();
-  assert(!useActiveWorkoutStore.getState().isActive, "discardWorkout() resets active session cleanly");
+  assert(
+    !useActiveWorkoutStore.getState().isActive,
+    "discardWorkout() resets active session cleanly"
+  );
 
   // -----------------------------------------------------------------
   // SUMMARY REPORT

@@ -52,12 +52,8 @@ export default function SignInScreen() {
             <View className="w-16 h-16 rounded-2xl bg-surface border border-border-subtle items-center justify-center mb-4">
               <MaterialCommunityIcons name="dumbbell" size={32} color="#000000" />
             </View>
-            <Text className="text-[28px] font-bold text-primary tracking-tight">
-              MinLift
-            </Text>
-            <Text className="text-[14px] text-secondary mt-1">
-              Minimalist Workout & Set Logger
-            </Text>
+            <Text className="text-[28px] font-bold text-primary tracking-tight">MinLift</Text>
+            <Text className="text-[14px] text-secondary mt-1">Minimalist Workout & Set Logger</Text>
           </View>
 
           {/* Form */}
@@ -99,7 +95,10 @@ export default function SignInScreen() {
             {/* Error Message */}
             {errorMessage ? (
               <View
-                style={{ backgroundColor: "rgba(239, 68, 68, 0.1)", borderColor: "rgba(239, 68, 68, 0.2)" }}
+                style={{
+                  backgroundColor: "rgba(239, 68, 68, 0.1)",
+                  borderColor: "rgba(239, 68, 68, 0.2)",
+                }}
                 className="mt-3 p-3 border rounded-md"
               >
                 <Text className="text-danger text-[13px] text-center font-medium">
@@ -127,14 +126,13 @@ export default function SignInScreen() {
 
           {/* Footer Navigation Link */}
           <View className="flex-row items-center justify-center">
-            <Text className="text-[14px] text-secondary">
-              Don't have an account?{" "}
-            </Text>
+            <Text className="text-[14px] text-secondary">Don't have an account? </Text>
             <Link href={"/(auth)/sign-up" as Href} asChild>
-              <TouchableOpacity activeOpacity={0.7} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                <Text className="text-[14px] font-semibold text-primary">
-                  Create Account
-                </Text>
+              <TouchableOpacity
+                activeOpacity={0.7}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <Text className="text-[14px] font-semibold text-primary">Create Account</Text>
               </TouchableOpacity>
             </Link>
           </View>

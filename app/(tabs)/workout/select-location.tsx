@@ -1,10 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-} from "react-native";
+import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -97,9 +92,7 @@ export default function SelectLocationScreen() {
         >
           <Ionicons name="arrow-back" size={20} color="#000000" />
         </TouchableOpacity>
-        <Text className="text-[20px] font-bold text-primary">
-          Select Location
-        </Text>
+        <Text className="text-[20px] font-bold text-primary">Select Location</Text>
       </View>
 
       {/* Main List */}
@@ -128,13 +121,9 @@ export default function SelectLocationScreen() {
             >
               <View className="flex-row items-center">
                 <Ionicons name="location-sharp" size={20} color="#000000" />
-                <Text className="text-[17px] font-semibold text-primary ml-3">
-                  {loc.name}
-                </Text>
+                <Text className="text-[17px] font-semibold text-primary ml-3">{loc.name}</Text>
               </View>
-              {isSelected ? (
-                <Ionicons name="checkmark-circle" size={22} color="#000000" />
-              ) : null}
+              {isSelected ? <Ionicons name="checkmark-circle" size={22} color="#000000" /> : null}
             </TouchableOpacity>
           );
         })}
@@ -152,11 +141,7 @@ export default function SelectLocationScreen() {
 
       {/* Bottom Actions */}
       <View className="px-5 py-4 border-t border-border-subtle bg-white">
-        <PrimaryButton
-          title="Next"
-          onPress={handleNext}
-          disabled={!selectedLocationId}
-        />
+        <PrimaryButton title="Next" onPress={handleNext} disabled={!selectedLocationId} />
         <TouchableOpacity
           activeOpacity={0.7}
           onPress={() => {
@@ -167,9 +152,7 @@ export default function SelectLocationScreen() {
           }}
           className="mt-3 py-2 items-center justify-center"
         >
-          <Text className="text-[14px] text-secondary font-medium">
-            Skip for now
-          </Text>
+          <Text className="text-[14px] text-secondary font-medium">Skip for now</Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>

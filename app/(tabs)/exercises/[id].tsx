@@ -120,16 +120,12 @@ export default function ExerciseDetailScreen() {
   if (!currentExercise) {
     return (
       <SafeAreaView className="flex-1 bg-canvas px-5 pt-8 items-center justify-center">
-        <Text className="text-[17px] font-semibold text-primary">
-          Exercise Not Found
-        </Text>
+        <Text className="text-[17px] font-semibold text-primary">Exercise Not Found</Text>
         <TouchableOpacity
           onPress={() => router.replace("/(tabs)/exercises" as any)}
           className="mt-4 bg-primary px-5 py-2.5 rounded-xl"
         >
-          <Text className="text-white font-semibold text-[14px]">
-            Return to Exercises
-          </Text>
+          <Text className="text-white font-semibold text-[14px]">Return to Exercises</Text>
         </TouchableOpacity>
       </SafeAreaView>
     );
@@ -183,9 +179,7 @@ export default function ExerciseDetailScreen() {
                   hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
                   onPress={() => handleToggleTemplate(template.id)}
                   className={`px-3.5 py-1.5 mr-2 mb-2 rounded-full border flex-row items-center ${
-                    isLinked
-                      ? "bg-primary border-primary"
-                      : "bg-surface border-border-subtle"
+                    isLinked ? "bg-primary border-primary" : "bg-surface border-border-subtle"
                   }`}
                 >
                   {isLinked && (
@@ -198,9 +192,7 @@ export default function ExerciseDetailScreen() {
                   )}
                   <Text
                     className={`text-[13px] ${
-                      isLinked
-                        ? "text-white font-semibold"
-                        : "text-secondary font-medium"
+                      isLinked ? "text-white font-semibold" : "text-secondary font-medium"
                     }`}
                   >
                     {template.name}
@@ -210,9 +202,7 @@ export default function ExerciseDetailScreen() {
             })}
 
             {availableTemplates.length === 0 && (
-              <Text className="text-[13px] text-muted italic">
-                No templates configured yet.
-              </Text>
+              <Text className="text-[13px] text-muted italic">No templates configured yet.</Text>
             )}
           </View>
         </View>
@@ -256,9 +246,7 @@ export default function ExerciseDetailScreen() {
                 className="bg-surface border border-border-subtle rounded-2xl p-4 mb-2.5 flex-row items-center justify-between"
               >
                 {/* Left: Date */}
-                <Text className="text-[15px] font-semibold text-primary">
-                  {session.date}
-                </Text>
+                <Text className="text-[15px] font-semibold text-primary">{session.date}</Text>
 
                 {/* Right: Metrics string */}
                 <Text className="text-[14px] font-mono font-medium text-secondary">
@@ -289,9 +277,7 @@ export default function ExerciseDetailScreen() {
           disabled={isSaving}
           className="items-center justify-center py-4 mb-6"
         >
-          <Text className="text-[15px] font-semibold text-danger">
-            Archive Exercise
-          </Text>
+          <Text className="text-[15px] font-semibold text-danger">Archive Exercise</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>

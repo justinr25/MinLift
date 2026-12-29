@@ -126,7 +126,11 @@ async function runHistoryTests() {
     .select("id")
     .single();
 
-  assert(!workoutError && !!seededWorkout?.id, "Workout record seeded in PostgreSQL", workoutError?.message);
+  assert(
+    !workoutError && !!seededWorkout?.id,
+    "Workout record seeded in PostgreSQL",
+    workoutError?.message
+  );
   const workoutId = seededWorkout!.id;
 
   // Insert sets: Bench Set 1 (8x145), Bench Set 2 (6x145), Plank Set 1 (10x0 lbs bodyweight)
@@ -160,7 +164,11 @@ async function runHistoryTests() {
     ])
     .select("id, set_number, reps, weight");
 
-  assert(!setsError && seededSets?.length === 3, "Workout sets seeded in PostgreSQL", setsError?.message);
+  assert(
+    !setsError && seededSets?.length === 3,
+    "Workout sets seeded in PostgreSQL",
+    setsError?.message
+  );
 
   // -----------------------------------------------------------------
   // 3. FETCH WORKOUTS (HISTORY FEED) VERIFICATION
@@ -172,8 +180,14 @@ async function runHistoryTests() {
   assert(feedWorkouts.length >= 1, "fetchWorkouts() returns completed workouts");
   const feedItem = feedWorkouts.find((w) => w.id === workoutId);
   assert(!!feedItem, "Seeded workout found in history feed");
-  assert(feedItem?.workoutTypeName === workoutTypes![0].name, "Feed item has correct workout type name");
-  assert(feedItem?.locationName === "Portage History Gym", "Feed item has correct gym location name");
+  assert(
+    feedItem?.workoutTypeName === workoutTypes![0].name,
+    "Feed item has correct workout type name"
+  );
+  assert(
+    feedItem?.locationName === "Portage History Gym",
+    "Feed item has correct gym location name"
+  );
   assert(feedItem?.exerciseCount === 2, "Feed item calculates exact exercise count (2)");
   assert(feedItem?.totalSets === 3, "Feed item calculates exact total sets (3)");
 
@@ -189,7 +203,10 @@ async function runHistoryTests() {
   assert(detail?.exercises.length === 2, "Detail correctly groups sets into 2 exercises");
   const benchDetail = detail?.exercises.find((e) => e.id === benchId);
   assert(benchDetail?.sets.length === 2, "Bench Press has 2 sets grouped");
-  assert(benchDetail?.sets[0].setNumber === 1 && benchDetail?.sets[1].setNumber === 2, "Sets ordered ascending by set_number");
+  assert(
+    benchDetail?.sets[0].setNumber === 1 && benchDetail?.sets[1].setNumber === 2,
+    "Sets ordered ascending by set_number"
+  );
 
   // -----------------------------------------------------------------
   // 5. SET EDITING (DECIMAL WEIGHT & REPS AUTO-SAVE)
@@ -198,7 +215,9 @@ async function runHistoryTests() {
   const set1Id = benchDetail!.sets[0].id;
   await useWorkoutStore.getState().updateSet(set1Id, 10, 155.5);
 
-  const updatedBenchDetail = useWorkoutStore.getState().currentDetail?.exercises.find((e) => e.id === benchId);
+  const updatedBenchDetail = useWorkoutStore
+    .getState()
+    .currentDetail?.exercises.find((e) => e.id === benchId);
   assert(
     updatedBenchDetail?.sets[0].reps === "10" && updatedBenchDetail?.sets[0].weight === "155.5",
     "updateSet() updates state optimistically with decimal weight (155.5 lbs, 10 reps)"
@@ -223,7 +242,9 @@ async function runHistoryTests() {
 
   // A. Test Add Set on Bodyweight Exercise (Plank weight is 0)
   await useWorkoutStore.getState().addSetToExercise(workoutId, plankId);
-  const plankAfterAdd = useWorkoutStore.getState().currentDetail?.exercises.find((e) => e.id === plankId);
+  const plankAfterAdd = useWorkoutStore
+    .getState()
+    .currentDetail?.exercises.find((e) => e.id === plankId);
   assert(plankAfterAdd?.sets.length === 2, "addSetToExercise creates Set 2 for Plank");
   assert(
     plankAfterAdd?.sets[1].weight === "0",
@@ -247,13 +268,15 @@ async function runHistoryTests() {
   // B. Test Set Renumbering on Deletion
   // Add Set 3 to Bench Press
   await useWorkoutStore.getState().addSetToExercise(workoutId, benchId, 8, 145);
-  let benchSets = useWorkoutStore.getState().currentDetail?.exercises.find((e) => e.id === benchId)?.sets || [];
+  let benchSets =
+    useWorkoutStore.getState().currentDetail?.exercises.find((e) => e.id === benchId)?.sets || [];
   assert(benchSets.length === 3, "Bench Press has 3 sets before deletion");
 
   const set2Id = benchSets[1].id;
   await useWorkoutStore.getState().deleteSet(set2Id, benchId);
 
-  benchSets = useWorkoutStore.getState().currentDetail?.exercises.find((e) => e.id === benchId)?.sets || [];
+  benchSets =
+    useWorkoutStore.getState().currentDetail?.exercises.find((e) => e.id === benchId)?.sets || [];
   assert(
     benchSets.length === 2 && benchSets[0].setNumber === 1 && benchSets[1].setNumber === 2,
     "deleteSet() renumbers remaining sets in Zustand state (1, 2)"
@@ -268,9 +291,7 @@ async function runHistoryTests() {
     .order("set_number", { ascending: true });
 
   assert(
-    dbBenchSets?.length === 2 &&
-      dbBenchSets[0].set_number === 1 &&
-      dbBenchSets[1].set_number === 2,
+    dbBenchSets?.length === 2 && dbBenchSets[0].set_number === 1 && dbBenchSets[1].set_number === 2,
     "CRITICAL FIX: deleteSet() renumbers set_number in PostgreSQL (1 and 2, no gap!)"
   );
 
@@ -313,7 +334,10 @@ async function runHistoryTests() {
     .eq("workout_id", workoutId)
     .eq("exercise_id", plankId);
 
-  assert((dbPlankSetsAfterDel || []).length === 0, "PostgreSQL confirms all sets for deleted exercise are removed");
+  assert(
+    (dbPlankSetsAfterDel || []).length === 0,
+    "PostgreSQL confirms all sets for deleted exercise are removed"
+  );
 
   // C. Delete Entire Workout
   const deleteRes = await useWorkoutStore.getState().deleteWorkout(workoutId);

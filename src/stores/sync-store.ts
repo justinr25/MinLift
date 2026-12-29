@@ -1,10 +1,6 @@
 import { create } from "zustand";
 import { Platform } from "react-native";
-import {
-  getPendingCount,
-  processMutationQueue,
-  onQueueChange,
-} from "../lib/offline-queue";
+import { getPendingCount, processMutationQueue, onQueueChange } from "../lib/offline-queue";
 import { supabase } from "../lib/supabase";
 
 interface SyncState {

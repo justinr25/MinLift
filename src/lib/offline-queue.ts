@@ -88,10 +88,7 @@ export async function enqueueMutation(
   try {
     const currentQueue = await getPendingMutations();
     const updatedQueue = [...currentQueue, newMutation];
-    await AsyncStorage.setItem(
-      OFFLINE_QUEUE_STORAGE_KEY,
-      JSON.stringify(updatedQueue)
-    );
+    await AsyncStorage.setItem(OFFLINE_QUEUE_STORAGE_KEY, JSON.stringify(updatedQueue));
     notifyQueueChange(updatedQueue.length);
   } catch (err) {
     console.error("Failed to enqueue offline mutation:", err);
@@ -107,10 +104,7 @@ export async function removeMutation(id: string): Promise<void> {
   try {
     const currentQueue = await getPendingMutations();
     const filtered = currentQueue.filter((m) => m.id !== id);
-    await AsyncStorage.setItem(
-      OFFLINE_QUEUE_STORAGE_KEY,
-      JSON.stringify(filtered)
-    );
+    await AsyncStorage.setItem(OFFLINE_QUEUE_STORAGE_KEY, JSON.stringify(filtered));
     notifyQueueChange(filtered.length);
   } catch (err) {
     console.error("Failed to remove mutation from queue:", err);
@@ -231,9 +225,7 @@ export async function processMutationQueue(): Promise<{
                   is_completed: s.isCompleted ?? true,
                 }));
 
-                const { error: sError } = await supabase
-                  .from("workout_sets")
-                  .upsert(setsPayload);
+                const { error: sError } = await supabase.from("workout_sets").upsert(setsPayload);
 
                 if (sError) throw sError;
               }
@@ -271,10 +263,7 @@ export async function processMutationQueue(): Promise<{
               break;
             }
 
-            const { error } = await supabase
-              .from("workout_sets")
-              .delete()
-              .eq("id", setId);
+            const { error } = await supabase.from("workout_sets").delete().eq("id", setId);
 
             if (error) throw error;
 
@@ -343,10 +332,7 @@ export async function processMutationQueue(): Promise<{
               break;
             }
 
-            const { error } = await supabase
-              .from("workouts")
-              .delete()
-              .eq("id", workoutId);
+            const { error } = await supabase.from("workouts").delete().eq("id", workoutId);
 
             if (error) throw error;
             success = true;
@@ -454,10 +440,7 @@ export async function processMutationQueue(): Promise<{
     }
 
     // Atomic single disk write for remaining queue (O(1) storage I/O)
-    await AsyncStorage.setItem(
-      OFFLINE_QUEUE_STORAGE_KEY,
-      JSON.stringify(remainingQueue)
-    );
+    await AsyncStorage.setItem(OFFLINE_QUEUE_STORAGE_KEY, JSON.stringify(remainingQueue));
     notifyQueueChange(remainingQueue.length);
 
     // Save dead letters if any

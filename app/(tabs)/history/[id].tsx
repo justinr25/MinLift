@@ -12,7 +12,11 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useWorkoutStore, DetailExerciseItem, DetailSetItem } from "../../../src/stores/workout-store";
+import {
+  useWorkoutStore,
+  DetailExerciseItem,
+  DetailSetItem,
+} from "../../../src/stores/workout-store";
 import { useAuthStore } from "../../../src/stores/auth-store";
 import { PrimaryButton } from "../../../src/components/ui/PrimaryButton";
 import { DashedActionCard } from "../../../src/components/ui/DashedActionCard";
@@ -70,9 +74,7 @@ function EditableSetRow({
   return (
     <View className="flex-row items-center py-2 border-b border-border-subtle">
       {/* Set Number */}
-      <Text className="w-8 text-center text-[15px] font-bold text-primary">
-        {set.setNumber}
-      </Text>
+      <Text className="w-8 text-center text-[15px] font-bold text-primary">{set.setNumber}</Text>
 
       {/* Reps Input */}
       <View className="flex-1 mx-2">
@@ -155,25 +157,24 @@ export default function WorkoutDetailScreen() {
 
   const handlePromptDeleteExercise = (ex: DetailExerciseItem) => {
     if (Platform.OS === "web") {
-      if (typeof window !== "undefined" && window.confirm(`Remove ${ex.name} and all its sets from this workout?`)) {
+      if (
+        typeof window !== "undefined" &&
+        window.confirm(`Remove ${ex.name} and all its sets from this workout?`)
+      ) {
         if (id) deleteExerciseFromWorkout(id, ex.id);
       }
       return;
     }
-    Alert.alert(
-      "Remove Exercise",
-      `Remove ${ex.name} and all its sets from this workout?`,
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Remove",
-          style: "destructive",
-          onPress: () => {
-            if (id) deleteExerciseFromWorkout(id, ex.id);
-          },
+    Alert.alert("Remove Exercise", `Remove ${ex.name} and all its sets from this workout?`, [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Remove",
+        style: "destructive",
+        onPress: () => {
+          if (id) deleteExerciseFromWorkout(id, ex.id);
         },
-      ]
-    );
+      },
+    ]);
   };
 
   const handleMoveExercise = (index: number, direction: "up" | "down") => {
@@ -282,16 +283,11 @@ export default function WorkoutDetailScreen() {
       >
         {/* Exercise Cards matching Wireframe 7 */}
         {currentDetail.exercises.map((ex, index) => (
-          <View
-            key={ex.id}
-            className="mb-4 bg-surface rounded-2xl border border-border-subtle p-4"
-          >
+          <View key={ex.id} className="mb-4 bg-surface rounded-2xl border border-border-subtle p-4">
             {/* Exercise Card Header */}
             <View className="flex-row items-center justify-between mb-2">
               <View className="flex-1 mr-2">
-                <Text className="text-[17px] font-bold text-primary">
-                  {ex.name}
-                </Text>
+                <Text className="text-[17px] font-bold text-primary">{ex.name}</Text>
                 <Text className="text-[11px] font-bold text-muted uppercase tracking-wider mt-0.5">
                   {ex.category}
                 </Text>
@@ -361,9 +357,7 @@ export default function WorkoutDetailScreen() {
               className="mt-3 py-2.5 items-center justify-center bg-white border border-border-subtle rounded-xl flex-row"
             >
               <Ionicons name="add" size={16} color="#000000" />
-              <Text className="text-[14px] font-semibold text-primary ml-1">
-                Add Set
-              </Text>
+              <Text className="text-[14px] font-semibold text-primary ml-1">Add Set</Text>
             </TouchableOpacity>
           </View>
         ))}
@@ -391,10 +385,7 @@ export default function WorkoutDetailScreen() {
 
         {/* Add Exercise Action */}
         <View className="mt-1 mb-8">
-          <DashedActionCard
-            label="Add Exercise"
-            onPress={() => setShowAddSheet(true)}
-          />
+          <DashedActionCard label="Add Exercise" onPress={() => setShowAddSheet(true)} />
         </View>
 
         {/* Delete Workout Button matching Wireframe 7 */}

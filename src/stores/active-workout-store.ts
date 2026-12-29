@@ -5,7 +5,10 @@ import { supabase } from "../lib/supabase";
 import { useAuthStore, DEMO_USER_ID } from "./auth-store";
 import { enqueueMutation, isValidUUID } from "../lib/offline-queue";
 
-function getInitialGhostValues(name: string, category?: string): { ghostReps: number; ghostWeight: number } {
+function getInitialGhostValues(
+  name: string,
+  category?: string
+): { ghostReps: number; ghostWeight: number } {
   const lowerName = (name || "").toLowerCase();
   const lowerCat = (category || "").toLowerCase();
   const isBodyweight =
@@ -61,7 +64,12 @@ export interface ActiveWorkoutState {
     locationName?: string | null;
   }) => void;
   discardWorkout: () => void;
-  addExercise: (exercise: { id: string; name: string; category?: string; notes?: string | null }) => void;
+  addExercise: (exercise: {
+    id: string;
+    name: string;
+    category?: string;
+    notes?: string | null;
+  }) => void;
   removeExercise: (exerciseId: string) => void;
   addSet: (exerciseId: string) => void;
   removeSet: (exerciseId: string, setId: string) => void;
@@ -274,7 +282,10 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>()(
 
         // Helper to fallback to offline mutation queue on network failure
         const handleOfflineFallback = async (reason?: string) => {
-          console.warn("Network error saving workout, enqueuing to offline mutation queue:", reason);
+          console.warn(
+            "Network error saving workout, enqueuing to offline mutation queue:",
+            reason
+          );
           try {
             const fallbackWorkoutId =
               typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
@@ -343,7 +354,10 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>()(
             return { success: true, offline: true };
           } catch (offlineErr: any) {
             console.error("Offline queue fallback error:", offlineErr);
-            return { success: false, error: offlineErr?.message || "Failed to save offline workout" };
+            return {
+              success: false,
+              error: offlineErr?.message || "Failed to save offline workout",
+            };
           }
         };
 
@@ -441,8 +455,9 @@ export const useActiveWorkoutStore = create<ActiveWorkoutState>()(
           // 4. Ensure each logged exercise exists in exercises table for this user
           const exerciseMap = new Map<string, string>();
           for (const ex of state.exercises) {
-            const isUUID =
-              /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(ex.id);
+            const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+              ex.id
+            );
             if (isUUID) {
               exerciseMap.set(ex.id, ex.id);
             } else {

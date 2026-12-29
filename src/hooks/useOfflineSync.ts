@@ -36,19 +36,16 @@ export function useOfflineSync() {
     }
 
     // Native AppState listener: refresh & sync when app comes to foreground
-    const subscription = AppState.addEventListener(
-      "change",
-      (nextState: AppStateStatus) => {
-        if (nextState === "active") {
-          checkConnection().then((online) => {
-            refreshPendingCount();
-            if (online) {
-              syncPendingMutations();
-            }
-          });
-        }
+    const subscription = AppState.addEventListener("change", (nextState: AppStateStatus) => {
+      if (nextState === "active") {
+        checkConnection().then((online) => {
+          refreshPendingCount();
+          if (online) {
+            syncPendingMutations();
+          }
+        });
       }
-    );
+    });
 
     return () => {
       if (Platform.OS === "web" && typeof window !== "undefined") {
@@ -57,13 +54,7 @@ export function useOfflineSync() {
       }
       subscription.remove();
     };
-  }, [
-    handleOnline,
-    handleOffline,
-    refreshPendingCount,
-    checkConnection,
-    syncPendingMutations,
-  ]);
+  }, [handleOnline, handleOffline, refreshPendingCount, checkConnection, syncPendingMutations]);
 
   return {
     isOnline,

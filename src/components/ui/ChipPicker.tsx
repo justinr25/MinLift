@@ -8,12 +8,7 @@ export interface ChipPickerProps {
   className?: string;
 }
 
-export function ChipPicker({
-  options,
-  selected,
-  onSelect,
-  className = "",
-}: ChipPickerProps) {
+export function ChipPicker({ options, selected, onSelect, className = "" }: ChipPickerProps) {
   return (
     <ScrollView
       horizontal
@@ -29,16 +24,12 @@ export function ChipPicker({
             activeOpacity={0.7}
             onPress={() => onSelect(option)}
             className={`h-[36px] px-3.5 mr-2 rounded-sm items-center justify-center border ${
-              isSelected
-                ? "bg-primary border-primary"
-                : "bg-surface border-border-subtle"
+              isSelected ? "bg-primary border-primary" : "bg-surface border-border-subtle"
             }`}
           >
             <Text
               className={`text-[13px] ${
-                isSelected
-                  ? "text-primary-foreground font-semibold"
-                  : "text-secondary font-medium"
+                isSelected ? "text-primary-foreground font-semibold" : "text-secondary font-medium"
               }`}
             >
               {option}
